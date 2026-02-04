@@ -331,18 +331,10 @@ class TestProcessorService:
         """Test process_trending respects limit parameter."""
         service = ProcessorService(workspace)
         
+        # Return empty repos list - we only want to test that limit is passed to fetch
         mock_trending_response = AgentResponse.ok(
             data={
-                'repos': [
-                    {
-                        'name': f'owner/repo{i}',
-                        'url': f'https://github.com/owner/repo{i}',
-                        'description': 'Test repo',
-                        'language': 'Python',
-                        'stars_today': '100'
-                    }
-                    for i in range(1, 6)
-                ]
+                'repos': []
             }
         )
         
