@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 GitHub Trending Agent - Automatically clone and test trending repositories
+Supports both AI-friendly JSON and human-friendly Rich output
 """
 
 import os
@@ -19,7 +20,10 @@ from utils.platform import get_pip_path, get_default_workspace
 # Import new service layer
 from core.models.config import AppConfig
 from core.services.processor_service import ProcessorService
+from core.services.trending_service import TrendingService
+from core.services.storage_service import StorageService
 from core.models.response import AgentResponse
+from core.cli.rich_cli import RichCLI
 
 class GitHubTrendingAgent:
     def __init__(self, config_file="config.json"):
@@ -455,77 +459,188 @@ class GitHubTrendingAgent:
 def main():
     """Main entry point with CLI argument support."""
     parser = argparse.ArgumentParser(
-        description='GitHub Trending Agent - Process trending repositories'
+        description='🔥 GitHub Trending Agent - Discover and test trending repositories'
     )
-    parser.add_argument(
-        '--format',
-        choices=['json', 'pretty'],
-        default='pretty',
-        help='Output format (json for AI, pretty for humans)'
-    )
-    parser.add_argument(
-        '--config',
-        default='config.json',
-        help='Path to configuration file'
-    )
-    parser.add_argument(
-        '--language',
-        help='Programming language filter'
-    )
-    parser.add_argument(
-        '--since',
-        choices=['daily', 'weekly', 'monthly'],
-        default='daily',
-        help='Time period for trending repos'
-    )
-    parser.add_argument(
-        '--limit',
-        type=int,
-        help='Maximum number of repositories to process'
-    )
-    parser.add_argument(
-        '--legacy',
-        action='store_true',
-        help='Use legacy processing method'
-    )
-    parser.add_argument(
-        '--repos-file',
-        default='trending_repos.json',
-        help='JSON file with repositories to process (legacy mode only)'
-    )
+    
+    # Global options (before subcommands)
+    parser.add_argument('--format', '-f', default='pretty', choices=['json', 'pretty'],
+                       help='Output format (json for AI, pretty for humans)')
+    parser.add_argument('--config', '-c', default='config.json', help='Config file path')
+    parser.add_argument('--legacy', action='store_true', help='Use legacy processing method (deprecated)')
+    parser.add_argument('--repos-file', default='trending_repos.json',
+                       help='JSON file with repositories (legacy mode)')
+    
+    # Subcommands
+    subparsers = parser.add_subparsers(dest='command', help='Commands')
+    
+    # Trending command
+    trending_parser = subparsers.add_parser('trending', help='Fetch trending repositories')
+    trending_parser.add_argument('--language', '-l', help='Filter by language')
+    trending_parser.add_argument('--since', '-s', default='daily', choices=['daily', 'weekly', 'monthly'])
+    trending_parser.add_argument('--limit', '-n', type=int, default=10)
+    
+    # Process command
+    process_parser = subparsers.add_parser('process', help='Fetch and process trending repos')
+    process_parser.add_argument('--language', '-l', help='Filter by language')
+    process_parser.add_argument('--since', '-s', default='daily', choices=['daily', 'weekly', 'monthly'])
+    process_parser.add_argument('--limit', '-n', type=int, default=3)
+    
+    # Stats command
+    stats_parser = subparsers.add_parser('stats', help='Show statistics')
+    
+    # Search command
+    search_parser = subparsers.add_parser('search', help='Search repositories')
+    search_parser.add_argument('query', help='Search query')
+    search_parser.add_argument('--limit', '-n', type=int, default=20)
+    
+    # History command
+    history_parser = subparsers.add_parser('history', help='Show processing history for a repo')
+    history_parser.add_argument('repo', help='Repository name (owner/repo)')
+    
+    # Legacy command (backward compatibility)
+    legacy_parser = subparsers.add_parser('run', help='Run legacy mode')
+    legacy_parser.add_argument('--repos-file', default='trending_repos.json', 
+                               help='JSON file with repositories to process')
     
     args = parser.parse_args()
     
     # Initialize agent
     agent = GitHubTrendingAgent(config_file=args.config)
     
-    # Use legacy or new processing
-    if args.legacy:
+    # Initialize CLI and services
+    cli = RichCLI()
+    storage = StorageService()
+    
+    # Handle backward compatibility
+    if args.legacy or (args.command is None and len(sys.argv) == 1):
         # Legacy mode - process from repos file
         agent.run(args.repos_file)
-    else:
-        # New mode - use service layer
+        return
+    
+    # Show banner for pretty mode
+    if args.format == 'pretty':
+        cli.print_banner()
+    
+    # Handle commands
+    if args.command == 'trending':
         # Get keywords from config
         keywords = agent.config.get('trending_settings', {}).get('keywords', [])
         
-        # Use command line args or config
-        language = args.language or agent.config.get('trending_settings', {}).get('language')
-        since = args.since
-        limit = args.limit
+        # Create trending service
+        trending_service = TrendingService(language=args.language, since=args.since)
+        response = trending_service.fetch(keywords=keywords, limit=args.limit)
         
-        agent.process_trending_with_services(
-            language=language,
-            since=since,
-            limit=limit,
-            keywords=keywords,
-            output_format=args.format
-        )
+        if response.success:
+            # Save to database
+            repos = response.data['repos']
+            storage.save_trending_repos(repos, period=args.since)
+            
+            if args.format == 'json':
+                print(json.dumps(response.to_dict(), indent=2))
+            else:
+                cli.print_trending_table(repos)
+        else:
+            if args.format == 'json':
+                print(json.dumps(response.to_dict(), indent=2))
+            else:
+                cli.print_error(response.error_message, 
+                              response.error_code.value if response.error_code else None)
+    
+    elif args.command == 'process':
+        # Get keywords from config
+        keywords = agent.config.get('trending_settings', {}).get('keywords', [])
+        
+        # Initialize processor service
+        processor = ProcessorService(workspace=agent.workspace, timeout=agent.timeout)
+        
+        if args.format == 'pretty':
+            with cli.create_progress() as progress:
+                task = progress.add_task("Processing trending repos...", total=None)
+                response = processor.process_trending(
+                    language=args.language,
+                    since=args.since,
+                    limit=args.limit,
+                    keywords=keywords
+                )
+                progress.update(task, completed=True)
+        else:
+            response = processor.process_trending(
+                language=args.language,
+                since=args.since,
+                limit=args.limit,
+                keywords=keywords
+            )
+        
+        # Save to database
+        if response.success:
+            data = response.data
+            # Save trending repos
+            if data.get('processed'):
+                for repo in data['processed']:
+                    # Save processing result
+                    storage.save_processing_result(
+                        repo_name=repo.get('name'),
+                        status=repo.get('state'),
+                        project_type=repo.get('project_type'),
+                        has_docker=repo.get('has_docker', False),
+                        setup_output=repo.get('setup_output', ''),
+                        errors=repo.get('errors', [])
+                    )
+        
+        if args.format == 'json':
+            print(json.dumps(response.to_dict(), indent=2))
+        else:
+            if response.success:
+                cli.print_processing_results(response.data)
+            else:
+                cli.print_error(response.error_message)
+    
+    elif args.command == 'stats':
+        response = storage.get_statistics()
+        
+        if args.format == 'json':
+            print(json.dumps(response.to_dict(), indent=2))
+        else:
+            if response.success:
+                cli.print_statistics(response.data)
+            else:
+                cli.print_error(response.error_message)
+    
+    elif args.command == 'search':
+        response = storage.search(args.query, args.limit)
+        
+        if args.format == 'json':
+            print(json.dumps(response.to_dict(), indent=2))
+        else:
+            if response.success:
+                repos = response.data['repos']
+                if repos:
+                    cli.print_trending_table(repos, title=f"🔍 Search Results for '{args.query}'")
+                else:
+                    cli.print_warning(f"No results found for '{args.query}'")
+            else:
+                cli.print_error(response.error_message)
+    
+    elif args.command == 'history':
+        from core.storage.repository import RepositoryStore
+        store = RepositoryStore()
+        history = store.get_processing_history(args.repo)
+        
+        if args.format == 'json':
+            print(json.dumps(history, indent=2))
+        else:
+            if history:
+                cli.print_state_history(history)
+            else:
+                cli.print_warning(f"No history found for '{args.repo}'")
+    
+    elif args.command == 'run':
+        # Legacy mode
+        agent.run(args.repos_file)
+    
+    else:
+        # No command provided - show help
+        parser.print_help()
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
-        # Use new CLI with arguments
-        main()
-    else:
-        # Backward compatibility - use legacy mode
-        agent = GitHubTrendingAgent()
-        agent.run('trending_repos.json')
+    main()
