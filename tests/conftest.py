@@ -52,9 +52,10 @@ def repo_store(temp_db):
 
 
 @pytest.fixture
-def storage_service(temp_db):
+def storage_service(temp_dir):
     """Create a storage service with test database."""
-    return StorageService(temp_db)
+    db_path = temp_dir / "test_storage.db"
+    return StorageService(str(db_path))
 
 
 @pytest.fixture
