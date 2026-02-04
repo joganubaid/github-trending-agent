@@ -512,6 +512,8 @@ def main():
     storage = StorageService()
     
     # Handle backward compatibility
+    # When no command is provided and no arguments (just 'python agent.py'),
+    # default to legacy mode for backward compatibility
     if args.legacy or (args.command is None and len(sys.argv) == 1):
         # Legacy mode - process from repos file
         agent.run(args.repos_file)

@@ -3,6 +3,9 @@ from pathlib import Path
 from datetime import datetime
 from typing import List, Optional, Dict, Any
 from contextlib import contextmanager
+import logging
+
+logger = logging.getLogger(__name__)
 
 class Database:
     """SQLite database for persistent storage"""
@@ -25,7 +28,8 @@ class Database:
         try:
             yield conn
             conn.commit()
-        except Exception:
+        except Exception as e:
+            logger.error(f"Database error: {e}", exc_info=True)
             conn.rollback()
             raise
         finally:

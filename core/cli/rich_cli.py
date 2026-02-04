@@ -9,7 +9,6 @@ from rich import box
 from typing import List, Dict, Any, Optional
 import json
 
-console = Console()
 
 class RichCLI:
     """Beautiful CLI output using Rich library"""
@@ -39,13 +38,16 @@ class RichCLI:
         table.add_column("Description", max_width=40)
         
         for i, repo in enumerate(repos, 1):
+            description = repo.get('description', '')
+            truncated_desc = (description[:40] + '...') if len(description) > 40 else description
+            
             table.add_row(
                 str(i),
                 repo.get('name', 'N/A'),
                 repo.get('language', 'Unknown'),
                 repo.get('total_stars', '0'),
                 repo.get('stars_today', '0'),
-                (repo.get('description', '')[:40] + '...') if len(repo.get('description', '')) > 40 else repo.get('description', '')
+                truncated_desc
             )
         
         self.console.print(table)

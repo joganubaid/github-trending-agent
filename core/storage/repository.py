@@ -41,8 +41,11 @@ class RepositoryStore:
         """Add trending history entry"""
         with self.db.get_connection() as conn:
             conn.execute('''
-                INSERT OR REPLACE INTO trending_history (repo_id, trending_date, period, rank, stars_today)
+                INSERT INTO trending_history (repo_id, trending_date, period, rank, stars_today)
                 VALUES (?, date('now'), ?, ?, ?)
+                ON CONFLICT(repo_id, trending_date, period) DO UPDATE SET
+                    rank = excluded.rank,
+                    stars_today = excluded.stars_today
             ''', (repo_id, period, rank, stars_today))
     
     def save_processing_result(self, repo_id: int, status: str, project_type: str = None,
