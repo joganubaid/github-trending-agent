@@ -135,18 +135,25 @@ class RichCLI:
         """Print state transition history"""
         table = Table(title="📜 State History", box=box.ROUNDED)
         table.add_column("Time", style="dim")
-        table.add_column("From", style="yellow")
-        table.add_column("→", style="dim")
-        table.add_column("To", style="green")
-        table.add_column("Details", max_width=30)
+        table.add_column("Status", style="green")
+        table.add_column("Type", style="cyan")
+        table.add_column("Docker", style="blue")
+        table.add_column("Duration", style="yellow", justify="right")
         
         for state in states:
+            # Handle both state transitions and processing results
+            timestamp = state.get('processed_at') or state.get('timestamp', '')
+            status = state.get('status') or state.get('to_state', '')
+            project_type = state.get('project_type', '-')
+            has_docker = "🐳" if state.get('has_docker') else "-"
+            duration = f"{state.get('duration_ms', 0)}ms" if state.get('duration_ms') else "-"
+            
             table.add_row(
-                state.get('timestamp', '')[:19],
-                state.get('from_state') or '-',
-                "→",
-                state.get('to_state', ''),
-                str(state.get('details', ''))[:30]
+                timestamp[:19] if timestamp else '-',
+                status,
+                project_type,
+                has_docker,
+                duration
             )
         self.console.print(table)
     
