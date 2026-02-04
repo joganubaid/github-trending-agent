@@ -1,0 +1,42 @@
+{
+  "agent_settings": {
+    "workspace_directory": "C:\\github-trending-workspace",
+    "max_repos_per_run": 2,
+    "timeout_seconds": 600,
+    "cleanup_after_test": false
+  },
+  "trending_settings": {
+    "language": null,
+    "since": "daily",
+    "keywords": [
+      "llm",
+      "ai",
+      "gpt",
+      "language model",
+      "transformer",
+      "machine learning",
+      "ml",
+      "neural",
+      "chatbot",
+      "agent",
+      "rag",
+      "embedding",
+      "vector",
+      "openai",
+      "anthropic",
+      "ollama"
+    ]
+  },
+  "project_types_to_process": {
+    "nodejs": true,
+    "python": true,
+    "docker": true,
+    "go": true,
+    "rust": true
+  },
+  "notifications": {
+    "enabled": false,
+    "notify_on_success": true,
+    "notify_on_failure": true
+  }
+}

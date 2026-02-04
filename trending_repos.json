@@ -1,0 +1,50 @@
+[
+  {
+    "name": "badlogic/pi-mono",
+    "url": "https://github.com/badlogic/pi-mono",
+    "description": "AI agent toolkit: coding agent CLI, unified LLM API, TUI & web UI libraries, Slack bot, vLLM pods",
+    "language": "TypeScript",
+    "stars_today": "469 stars today",
+    "fetched_at": "2026-01-28T20:24:49.105184"
+  },
+  {
+    "name": "asgeirtj/system_prompts_leaks",
+    "url": "https://github.com/asgeirtj/system_prompts_leaks",
+    "description": "Collection of extracted System Prompts from popular chatbots like ChatGPT, Claude & Gemini",
+    "language": "JavaScript",
+    "stars_today": "241 stars today",
+    "fetched_at": "2026-01-28T20:24:49.105441"
+  },
+  {
+    "name": "NevaMind-AI/memU",
+    "url": "https://github.com/NevaMind-AI/memU",
+    "description": "Memory for 24/7 proactive agents like moltbot (clawdbot).",
+    "language": "Python",
+    "stars_today": "231 stars today",
+    "fetched_at": "2026-01-28T20:24:49.105551"
+  },
+  {
+    "name": "MoonshotAI/kimi-cli",
+    "url": "https://github.com/MoonshotAI/kimi-cli",
+    "description": "Kimi Code CLI is your next CLI agent.",
+    "language": "Python",
+    "stars_today": "293 stars today",
+    "fetched_at": "2026-01-28T20:24:49.105659"
+  },
+  {
+    "name": "lobehub/lobehub",
+    "url": "https://github.com/lobehub/lobehub",
+    "description": "The ultimate space for work and life — to find, build, and collaborate with agent teammates that grow with you. We are taking agent harness to the next level — enabling multi-agent collaboration, effortless agent team design, and introducing agents as the unit of work interaction.",
+    "language": "TypeScript",
+    "stars_today": "132 stars today",
+    "fetched_at": "2026-01-28T20:24:49.105985"
+  },
+  {
+    "name": "GetStream/Vision-Agents",
+    "url": "https://github.com/GetStream/Vision-Agents",
+    "description": "Open Vision Agents by Stream. Build Vision Agents quickly with any model or video provider. Uses Stream's edge network for ultra-low latency.",
+    "language": "Python",
+    "stars_today": "89 stars today",
+    "fetched_at": "2026-01-28T20:24:49.107809"
+  }
+]

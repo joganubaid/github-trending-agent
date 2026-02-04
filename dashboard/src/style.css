@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .stat-card {
+    @apply bg-white rounded-lg shadow p-6 hover:shadow-lg transition;
+  }
+  
+  .history-card {
+    @apply bg-white rounded-lg shadow p-6 border-l-4 hover:shadow-md transition;
+  }
+  
+  .success-card {
+    @apply border-success;
+  }
+  
+  .error-card {
+    @apply border-error;
+  }
+  
+  .pending-card {
+    @apply border-warning;
+  }
+  
+  .badge {
+    @apply px-2 py-1 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .badge-error {
+    @apply bg-red-100 text-red-800;
+  }
+  
+  .badge-pending {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+}

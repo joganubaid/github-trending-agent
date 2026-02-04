@@ -1,0 +1,598 @@
+{
+  "badlogic_pi-mono": {
+    "summary": "AI agent toolkit: coding agent CLI, unified LLM API, TUI & web UI libraries, Slack bot, vLLM pods",
+    "category": "cli-tool",
+    "interest_tags": [
+      "ai",
+      "llm",
+      "agent",
+      "api",
+      "cli"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for cli tool development.",
+    "source": "rules"
+  },
+  "hashicorp_vault": {
+    "summary": "A tool for secrets management, encryption as a service, and privileged access management",
+    "category": "other",
+    "interest_tags": [
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "asgeirtj_system_prompts_leaks": {
+    "summary": "Collection of extracted System Prompts from popular chatbots like ChatGPT, Claude & Gemini",
+    "category": "ai-tool",
+    "interest_tags": [
+      "llm",
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "NevaMind-AI_memU": {
+    "summary": "Memory for 24/7 proactive agents like moltbot (clawdbot).",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai",
+      "agent",
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "MoonshotAI_kimi-cli": {
+    "summary": "Kimi Code CLI is your next CLI agent.",
+    "category": "cli-tool",
+    "interest_tags": [
+      "ai",
+      "agent",
+      "cli"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for cli tool development.",
+    "source": "rules"
+  },
+  "kubernetes_ingress-nginx": {
+    "summary": "Ingress NGINX Controller for Kubernetes",
+    "category": "other",
+    "interest_tags": [
+      "docker"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "protocolbuffers_protobuf": {
+    "summary": "Protocol Buffers - Google's data interchange format",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "lobehub_lobehub": {
+    "summary": "The ultimate space for work and life — to find, build, and collaborate with agent teammates that grow with you. We are taking agent harness to the next level — enabling multi-agent collaboration, effo",
+    "category": "ai-tool",
+    "interest_tags": [
+      "agent",
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "ran-j_PS2Recomp": {
+    "summary": "Playstation 2 Static Recompiler & Runtime Tool to make native PC ports",
+    "category": "other",
+    "interest_tags": [
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "bambulab_BambuStudio": {
+    "summary": "PC Software for BambuLab and other 3D printers",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "GetStream_Vision-Agents": {
+    "summary": "Open Vision Agents by Stream. Build Vision Agents quickly with any model or video provider. Uses Stream's edge network for ultra-low latency.",
+    "category": "ai-tool",
+    "interest_tags": [
+      "agent",
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "sindresorhus_awesome": {
+    "summary": "😎 Awesome lists about all kinds of interesting topics",
+    "category": "other",
+    "interest_tags": [
+      "typescript",
+      "api"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "immich-app_immich": {
+    "summary": "High performance self-hosted photo and video management solution.",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "Z4nzu_hackingtool": {
+    "summary": "ALL IN ONE Hacking Tool For Hackers",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "coollabsio_coolify": {
+    "summary": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 280+ one-click services on your own servers.",
+    "category": "cli-tool",
+    "interest_tags": [
+      "typescript",
+      "cli"
+    ],
+    "is_enterprise": true,
+    "complexity": "intermediate",
+    "use_case": "Use this for cli tool development.",
+    "source": "rules"
+  },
+  "tailscale_tailscale": {
+    "summary": "The easiest, most secure way to use WireGuard and 2FA.",
+    "category": "other",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "yjs_yjs": {
+    "summary": "Shared data types for building collaborative software",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "python_mypy": {
+    "summary": "Optional static typing for Python",
+    "category": "other",
+    "interest_tags": [
+      "python"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "modelscope_FunASR": {
+    "summary": "A Fundamental End-to-End Speech Recognition Toolkit and Open Source SOTA Pretrained Models, Supporting Speech Recognition, Voice Activity Detection, Text Post-processing etc.",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "apache_dolphinscheduler": {
+    "summary": "Apache DolphinScheduler is the modern data orchestration platform. Agile to create high performance workflow with low-code",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "Unstructured-IO_unstructured": {
+    "summary": "Convert documents to structured data effortlessly. Unstructured is open-source ETL solution for transforming complex documents into clean, structured formats for language models. Visit our website to ",
+    "category": "ai-tool",
+    "interest_tags": [
+      "llm",
+      "rag",
+      "typescript"
+    ],
+    "is_enterprise": true,
+    "complexity": "advanced",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "Flow-Launcher_Flow.Launcher": {
+    "summary": "🔍 Quick file search & app launcher for Windows with community-made plugins",
+    "category": "web-app",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for web app development.",
+    "source": "rules"
+  },
+  "grokability_snipe-it": {
+    "summary": "A free open source IT asset/license management system",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "actions_runner-images": {
+    "summary": "GitHub Actions runner images",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "projectdiscovery_nuclei-templates": {
+    "summary": "Community curated list of templates for the nuclei engine to find security vulnerabilities.",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "libre-tube_LibreTube": {
+    "summary": "An alternative frontend for YouTube, for Android.",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "Heroic-Games-Launcher_HeroicGamesLauncher": {
+    "summary": "A games launcher for GOG, Amazon and Epic Games for Linux, Windows and macOS.",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "EvanLi_Github-Ranking": {
+    "summary": "⭐Github Ranking⭐ Github stars and forks ranking list. Github Top100 stars list of different languages. Automatically update daily. | Github仓库排名，每日自动更新",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "MudBlazor_MudBlazor": {
+    "summary": "Blazor Component Library based on Material Design principles with an emphasis on ease of use and extensibility",
+    "category": "library",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for library development.",
+    "source": "rules"
+  },
+  "jrouwe_JoltPhysics": {
+    "summary": "A multi core friendly rigid body physics and collision detection library. Written in C++. Suitable for games and VR applications. Used by Horizon Forbidden West and Death Stranding 2.",
+    "category": "library",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for library development.",
+    "source": "rules"
+  },
+  "nats-io_nats.go": {
+    "summary": "Golang client for NATS, the cloud native messaging system.",
+    "category": "cli-tool",
+    "interest_tags": [
+      "typescript",
+      "cli"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for cli tool development.",
+    "source": "rules"
+  },
+  "opencost_opencost": {
+    "summary": "Cost monitoring for Kubernetes workloads and cloud costs",
+    "category": "other",
+    "interest_tags": [
+      "typescript",
+      "docker"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "FreeRTOS_FreeRTOS-Kernel": {
+    "summary": "FreeRTOS kernel files only, submoduled into https://github.com/FreeRTOS/FreeRTOS and various other repos.",
+    "category": "library",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for library development.",
+    "source": "rules"
+  },
+  "knadh_koanf": {
+    "summary": "Simple, extremely lightweight, extensible, configuration management library for Go. Supports JSON, TOML, YAML, env, command line, file, S3 etc. Alternative to viper.",
+    "category": "cli-tool",
+    "interest_tags": [
+      "ai",
+      "typescript",
+      "cli"
+    ],
+    "is_enterprise": false,
+    "complexity": "beginner",
+    "use_case": "Use this for cli tool development.",
+    "source": "rules"
+  },
+  "InvoicePlane_InvoicePlane": {
+    "summary": "A self-hosted open source application for managing your invoices, clients and payments.",
+    "category": "cli-tool",
+    "interest_tags": [
+      "typescript",
+      "cli"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for cli tool development.",
+    "source": "rules"
+  },
+  "Morsmalleo_AhMyth": {
+    "summary": "Cross-Platform Android Remote Administration Tool | Official maintained repository for the AhMyth R.A.T Project | A dedicated revival of the original repository at https://GitHub.com/AhMyth/AhMyth-And",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "521xueweihan_HelloGitHub": {
+    "summary": "分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub.",
+    "category": "other",
+    "interest_tags": [
+      "typescript",
+      "api"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "krahets_hello-algo": {
+    "summary": "《Hello 算法》：动画图解、一键运行的数据结构与算法教程。支持简中、繁中、English、日本語，提供 Python, Java, C++, C, C#, JS, Go, Swift, Rust, Ruby, Kotlin, TS, Dart 等代码实现",
+    "category": "other",
+    "interest_tags": [
+      "python",
+      "typescript",
+      "rust"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "ruanyf_weekly": {
+    "summary": "科技爱好者周刊，每周五发布",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "d2l-ai_d2l-zh": {
+    "summary": "《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。",
+    "category": "other",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "jeecgboot_JeecgBoot": {
+    "summary": "【AI低代码平台】AI low-code platform empowers enterprises to quickly develop low-code solutions and build AI applications. 助力企业快速实现低代码开发和构建AI应用！ AI应用平台涵盖：AI应用、AI模型、AI聊天助手、知识库、AI流程编排、MCP和插件，聊天式业务操作等。 强大代码生成器：",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": true,
+    "complexity": "advanced",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "ryanhanwu_How-To-Ask-Questions-The-Smart-Way": {
+    "summary": "本文原文由知名 Hacker Eric S. Raymond 所撰寫，教你如何正確的提出技術問題並獲得你滿意的答案。",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "Johnshall_Shadowrocket-ADBlock-Rules-Forever": {
+    "summary": "提供多款 Shadowrocket 规则，拥有强劲的广告过滤功能。每日 8 时重新构建规则。",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "pure-admin_vue-pure-admin": {
+    "summary": "全面ESM+Vue3+Vite+Element-Plus+TypeScript编写的一款后台管理系统（兼容移动端）",
+    "category": "other",
+    "interest_tags": [
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "lss233_kirara-ai": {
+    "summary": "🤖 可 DIY 的 多模态 AI 聊天机器人 | 🚀 快速接入 微信、 QQ、Telegram、等聊天平台 | 🦈支持DeepSeek、Grok、Claude、Ollama、Gemini、OpenAI | 工作流系统、网页搜索、AI画图、人设调教、虚拟女仆、语音对话 |",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai",
+      "llm"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "iDvel_rime-ice": {
+    "summary": "Rime 配置：雾凇拼音 | 长期维护的简体词库",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "MatsuriDayo_nekoray": {
+    "summary": "不再维护，自寻替代品。 Qt based cross-platform GUI proxy configuration manager (backend: sing-box)",
+    "category": "other",
+    "interest_tags": [
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "langbot-app_LangBot": {
+    "summary": "Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台. 提供 Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / QQ频道 e.g. Integ",
+    "category": "ai-tool",
+    "interest_tags": [
+      "llm",
+      "agent",
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "didi_LogicFlow": {
+    "summary": "A flow chart editing framework focus on business customization. 专注于业务自定义的流程图编辑框架，支持实现脑图、ER图、UML、工作流等各种图编辑场景。",
+    "category": "framework",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for framework development.",
+    "source": "rules"
+  },
+  "tangly1024_NotionNext": {
+    "summary": "使用 NextJS + Notion API 实现的，支持多种部署方案的静态博客，无需服务器、零门槛搭建网站，为Notion和所有创作者设计。 (A static blog built with NextJS and Notion API, supporting multiple deployment options. No server required, zero threshold to s",
+    "category": "web-app",
+    "interest_tags": [
+      "api"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for web app development.",
+    "source": "rules"
+  },
+  "zizifn_edgetunnel": {
+    "summary": "Running V2ray inside edge/serverless runtime",
+    "category": "other",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "alibaba_higress": {
+    "summary": "🤖 AI Gateway | AI Native API Gateway",
+    "category": "ai-tool",
+    "interest_tags": [
+      "ai",
+      "api"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for ai tool development.",
+    "source": "rules"
+  },
+  "antvis_X6": {
+    "summary": "🚀 JavaScript diagramming library that uses SVG and HTML for rendering.",
+    "category": "library",
+    "interest_tags": [
+      "ai"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for library development.",
+    "source": "rules"
+  },
+  "aaa1115910_bv": {
+    "summary": "哔哩哔哩 的第三方 Android 应用。A third-party Android app for Bilibili.",
+    "category": "web-app",
+    "interest_tags": [],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for web app development.",
+    "source": "rules"
+  },
+  "DSPBluePrints_FactoryBluePrints": {
+    "summary": "游戏戴森球计划的**工厂**蓝图仓库",
+    "category": "other",
+    "interest_tags": [
+      "typescript"
+    ],
+    "is_enterprise": false,
+    "complexity": "intermediate",
+    "use_case": "Use this for other development.",
+    "source": "rules"
+  },
+  "moltbot_moltbot": {
+    "source": "ollama"
+  },
+  "modelcontextprotocol_ext-apps": {
+    "source": "ollama"
+  }
+}

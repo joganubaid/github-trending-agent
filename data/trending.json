@@ -1,0 +1,339 @@
+{
+  "updated_at": "2026-01-29T15:52:18.579244",
+  "filters_used": {
+    "language": null,
+    "since": "daily",
+    "spoken_lang": null,
+    "min_stars": 0,
+    "sort": "stars",
+    "topic": null
+  },
+  "count": 13,
+  "repos": [
+    {
+      "name": "moltbot/moltbot",
+      "url": "https://github.com/moltbot/moltbot",
+      "description": "Your own personal AI assistant. Any OS. Any Platform. The lobster way. 🦞",
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars_today": "17,830 stars today",
+      "total_stars": "96939",
+      "forks": "13344",
+      "built_by": [
+        {
+          "username": "steipete",
+          "avatar": "https://avatars.githubusercontent.com/u/58493?s=40&v=4"
+        },
+        {
+          "username": "thewilloftheshadow",
+          "avatar": "https://avatars.githubusercontent.com/u/35580099?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.564365"
+    },
+    {
+      "name": "lobehub/lobehub",
+      "url": "https://github.com/lobehub/lobehub",
+      "description": "The ultimate space for work and life — to find, build, and collaborate with agent teammates that grow with you. We are taking agent harness to the next level — enabling multi-agent collaboration, effortless agent team design, and introducing agents as the unit of work interaction.",
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars_today": "144 stars today",
+      "total_stars": "71025",
+      "forks": "14517",
+      "built_by": [
+        {
+          "username": "semantic-release-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/32174276?s=40&v=4"
+        },
+        {
+          "username": "arvinxx",
+          "avatar": "https://avatars.githubusercontent.com/u/28616219?s=40&v=4"
+        },
+        {
+          "username": "lobehubbot",
+          "avatar": "https://avatars.githubusercontent.com/u/134299653?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.568767"
+    },
+    {
+      "name": "protocolbuffers/protobuf",
+      "url": "https://github.com/protocolbuffers/protobuf",
+      "description": "Protocol Buffers - Google's data interchange format",
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars_today": "16 stars today",
+      "total_stars": "70478",
+      "forks": "16021",
+      "built_by": [
+        {
+          "username": "protobuf-github-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/106703886?s=40&v=4"
+        },
+        {
+          "username": "haberman",
+          "avatar": "https://avatars.githubusercontent.com/u/1270?s=40&v=4"
+        },
+        {
+          "username": "protobuf-team-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/105450428?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.568249"
+    },
+    {
+      "name": "hashicorp/vault",
+      "url": "https://github.com/hashicorp/vault",
+      "description": "A tool for secrets management, encryption as a service, and privileged access management",
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars_today": "352 stars today",
+      "total_stars": "34484",
+      "forks": "4546",
+      "built_by": [
+        {
+          "username": "jefferai",
+          "avatar": "https://avatars.githubusercontent.com/u/28627?s=40&v=4"
+        },
+        {
+          "username": "vishalnayak",
+          "avatar": "https://avatars.githubusercontent.com/u/3053672?s=40&v=4"
+        },
+        {
+          "username": "hc-github-team-secure-vault-core",
+          "avatar": "https://avatars.githubusercontent.com/u/82990506?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.565378"
+    },
+    {
+      "name": "asgeirtj/system_prompts_leaks",
+      "url": "https://github.com/asgeirtj/system_prompts_leaks",
+      "description": "Collection of extracted System Prompts from popular chatbots like ChatGPT, Claude & Gemini",
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars_today": "216 stars today",
+      "total_stars": "27046",
+      "forks": "4327",
+      "built_by": [
+        {
+          "username": "asgeirtj",
+          "avatar": "https://avatars.githubusercontent.com/u/27446620?s=40&v=4"
+        },
+        {
+          "username": "awrreny",
+          "avatar": "https://avatars.githubusercontent.com/u/46632417?s=40&v=4"
+        },
+        {
+          "username": "bgauryy",
+          "avatar": "https://avatars.githubusercontent.com/u/4633839?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.565983"
+    },
+    {
+      "name": "kubernetes/ingress-nginx",
+      "url": "https://github.com/kubernetes/ingress-nginx",
+      "description": "Ingress NGINX Controller for Kubernetes",
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars_today": "29 stars today",
+      "total_stars": "19387",
+      "forks": "8517",
+      "built_by": [
+        {
+          "username": "aledbf",
+          "avatar": "https://avatars.githubusercontent.com/u/161571?s=40&v=4"
+        },
+        {
+          "username": "k8s-ci-robot",
+          "avatar": "https://avatars.githubusercontent.com/u/20407524?s=40&v=4"
+        },
+        {
+          "username": "Gacko",
+          "avatar": "https://avatars.githubusercontent.com/u/935479?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.567807"
+    },
+    {
+      "name": "NevaMind-AI/memU",
+      "url": "https://github.com/NevaMind-AI/memU",
+      "description": "Memory for 24/7 proactive agents like moltbot (clawdbot).",
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars_today": "239 stars today",
+      "total_stars": "5810",
+      "forks": "408",
+      "built_by": [
+        {
+          "username": "sairin1202",
+          "avatar": "https://avatars.githubusercontent.com/u/5654879?s=40&v=4"
+        },
+        {
+          "username": "evan-ak",
+          "avatar": "https://avatars.githubusercontent.com/u/33013709?s=40&v=4"
+        },
+        {
+          "username": "ankaisen",
+          "avatar": "https://avatars.githubusercontent.com/u/51148505?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.566468"
+    },
+    {
+      "name": "MoonshotAI/kimi-cli",
+      "url": "https://github.com/MoonshotAI/kimi-cli",
+      "description": "Kimi Code CLI is your next CLI agent.",
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars_today": "298 stars today",
+      "total_stars": "4774",
+      "forks": "456",
+      "built_by": [
+        {
+          "username": "stdrc",
+          "avatar": "https://avatars.githubusercontent.com/u/5317095?s=40&v=4"
+        },
+        {
+          "username": "xxchan",
+          "avatar": "https://avatars.githubusercontent.com/u/37948597?s=40&v=4"
+        },
+        {
+          "username": "Epsirom",
+          "avatar": "https://avatars.githubusercontent.com/u/3744223?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.567359"
+    },
+    {
+      "name": "GetStream/Vision-Agents",
+      "url": "https://github.com/GetStream/Vision-Agents",
+      "description": "Open Vision Agents by Stream. Build Vision Agents quickly with any model or video provider. Uses Stream's edge network for ultra-low latency.",
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars_today": "109 stars today",
+      "total_stars": "4401",
+      "forks": "381",
+      "built_by": [
+        {
+          "username": "tschellenbach",
+          "avatar": "https://avatars.githubusercontent.com/u/265409?s=40&v=4"
+        },
+        {
+          "username": "Nash0x7E2",
+          "avatar": "https://avatars.githubusercontent.com/u/25674767?s=40&v=4"
+        },
+        {
+          "username": "maxkahan",
+          "avatar": "https://avatars.githubusercontent.com/u/28460373?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.570124"
+    },
+    {
+      "name": "bambulab/BambuStudio",
+      "url": "https://github.com/bambulab/BambuStudio",
+      "description": "PC Software for BambuLab and other 3D printers",
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars_today": "33 stars today",
+      "total_stars": "3893",
+      "forks": "591",
+      "built_by": [
+        {
+          "username": "Haidiye00",
+          "avatar": "https://avatars.githubusercontent.com/u/132528822?s=40&v=4"
+        },
+        {
+          "username": "bambu123",
+          "avatar": "https://avatars.githubusercontent.com/u/112537880?s=40&v=4"
+        },
+        {
+          "username": "walterwongbbl",
+          "avatar": "https://avatars.githubusercontent.com/u/120699126?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.569654"
+    },
+    {
+      "name": "badlogic/pi-mono",
+      "url": "https://github.com/badlogic/pi-mono",
+      "description": "AI agent toolkit: coding agent CLI, unified LLM API, TUI & web UI libraries, Slack bot, vLLM pods",
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars_today": "467 stars today",
+      "total_stars": "3303",
+      "forks": "393",
+      "built_by": [
+        {
+          "username": "badlogic",
+          "avatar": "https://avatars.githubusercontent.com/u/514052?s=40&v=4"
+        },
+        {
+          "username": "hjanuschka",
+          "avatar": "https://avatars.githubusercontent.com/u/2891702?s=40&v=4"
+        },
+        {
+          "username": "markusylisiurunen",
+          "avatar": "https://avatars.githubusercontent.com/u/8409947?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.564907"
+    },
+    {
+      "name": "ran-j/PS2Recomp",
+      "url": "https://github.com/ran-j/PS2Recomp",
+      "description": "Playstation 2 Static Recompiler & Runtime Tool to make native PC ports",
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars_today": "458 stars today",
+      "total_stars": "1566",
+      "forks": "34",
+      "built_by": [
+        {
+          "username": "ran-j",
+          "avatar": "https://avatars.githubusercontent.com/u/17410205?s=40&v=4"
+        },
+        {
+          "username": "playmer",
+          "avatar": "https://avatars.githubusercontent.com/u/1740806?s=40&v=4"
+        },
+        {
+          "username": "DanielSvoboda",
+          "avatar": "https://avatars.githubusercontent.com/u/28203966?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.569208"
+    },
+    {
+      "name": "modelcontextprotocol/ext-apps",
+      "url": "https://github.com/modelcontextprotocol/ext-apps",
+      "description": "Official repo for spec & SDK of MCP Apps protocol - standard for UIs embedded AI chatbots, served by MCP servers",
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars_today": "73 stars today",
+      "total_stars": "736",
+      "forks": "100",
+      "built_by": [
+        {
+          "username": "ochafik",
+          "avatar": "https://avatars.githubusercontent.com/u/273860?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "jonathanhefner",
+          "avatar": "https://avatars.githubusercontent.com/u/771968?s=40&v=4"
+        }
+      ],
+      "fetched_at": "2026-01-29T15:52:18.566918"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+    "name": "github-trending-agent",
+    "version": "2.1.0",
+    "description": "MCP server for GitHub Trending Agent - discover, analyze, and clone trending repos",
+    "author": "GitHub Trending Agent",
+    "license": "MIT",
+    "tools": [
+        {
+            "name": "github_trending",
+            "description": "Fetch trending GitHub repositories with filters"
+        },
+        {
+            "name": "github_analyze",
+            "description": "Analyze a repository with AI"
+        },
+        {
+            "name": "github_clone",
+            "description": "Clone a repository to local workspace"
+        },
+        {
+            "name": "github_interests",
+            "description": "Manage your interest preferences"
+        },
+        {
+            "name": "github_history",
+            "description": "View clone history"
+        }
+    ],
+    "command": "python",
+    "args": [
+        "server.py"
+    ],
+    "cwd": "C:\\github-trending-agent\\mcp"
+}

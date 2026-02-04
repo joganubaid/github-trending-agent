@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 Agent UI - GitHub Trending Agent</title>
+    <link rel="stylesheet" href="/agent/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <div>
+                        <h1>Agent UI</h1>
+                        <p class="subtitle">Autonomous Tasks for Ollama/AI Agents</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="/" class="btn btn-secondary">
+                        <span class="btn-icon">👨‍💻</span> Developer UI
+                    </a>
+                    <div class="status-badge" id="ollama-status">
+                        <span class="status-dot"></span>
+                        <span id="status-text">Checking Ollama...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Left Panel - Task Queue -->
+            <div class="panel panel-left">
+                <div class="panel-header">
+                    <h2>📋 Task Queue</h2>
+                    <button class="btn btn-sm btn-primary" onclick="showNewTaskModal()">
+                        + New Task
+                    </button>
+                </div>
+                <div class="task-queue" id="task-queue">
+                    <!-- Tasks will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Center Panel - Current Task -->
+            <div class="panel panel-center">
+                <div class="panel-header">
+                    <h2>⚡ Current Task</h2>
+                    <span class="task-status" id="current-task-status">Idle</span>
+                </div>
+                <div class="current-task" id="current-task">
+                    <div class="empty-task">
+                        <span class="empty-icon">💤</span>
+                        <h3>No Active Task</h3>
+                        <p>Create a new task or select from queue</p>
+                    </div>
+                </div>
+
+                <!-- Task Output -->
+                <div class="panel-header" style="margin-top: var(--spacing-lg);">
+                    <h2>📝 Output Log</h2>
+                    <button class="btn btn-sm btn-secondary" onclick="clearLog()">Clear</button>
+                </div>
+                <div class="output-log" id="output-log">
+                    <div class="log-entry info">[System] Agent UI ready. Waiting for tasks...</div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Results -->
+            <div class="panel panel-right">
+                <div class="panel-header">
+                    <h2>📊 Results</h2>
+                </div>
+                <div class="results-panel" id="results-panel">
+                    <div class="results-section">
+                        <h3>🔥 Latest Trending</h3>
+                        <div id="trending-results" class="results-list">
+                            <p class="empty-text">No results yet</p>
+                        </div>
+                    </div>
+                    <div class="results-section">
+                        <h3>📥 Cloned Repos</h3>
+                        <div id="cloned-results" class="results-list">
+                            <p class="empty-text">No clones yet</p>
+                        </div>
+                    </div>
+                    <div class="results-section">
+                        <h3>📝 Analysis</h3>
+                        <div id="analysis-results" class="results-list">
+                            <p class="empty-text">No analysis yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- New Task Modal -->
+        <div id="new-task-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>➕ Create New Task</h2>
+                    <button class="modal-close" onclick="closeNewTaskModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Task Type</label>
+                        <select id="task-type" onchange="updateTaskForm()">
+                            <option value="fetch">🔍 Fetch Trending</option>
+                            <option value="analyze">📊 Analyze Repository</option>
+                            <option value="clone">📥 Clone Repository</option>
+                            <option value="auto">🤖 Auto-discover (AI decides)</option>
+                        </select>
+                    </div>
+
+                    <div id="task-params">
+                        <!-- Dynamic form fields based on task type -->
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="auto-execute" checked>
+                            Auto-execute actions (clone, etc.)
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeNewTaskModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="createTask()">
+                        <span class="btn-icon">▶</span> Run Task
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+    </div>
+
+    <script src="/agent/js/agent.js"></script>
+</body>
+
+</html>

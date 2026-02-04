@@ -1,0 +1,46 @@
+{
+  "include_keywords": [
+    "llm",
+    "ai",
+    "gpt",
+    "agent",
+    "rag",
+    "embedding",
+    "vector",
+    "language model",
+    "transformer",
+    "machine learning",
+    "ml",
+    "neural",
+    "chatbot",
+    "anthropic",
+    "openai",
+    "ollama",
+    "langchain",
+    "mcp",
+    "model context protocol",
+    "agentic"
+  ],
+  "exclude_keywords": [
+    "supabase",
+    "vercel",
+    "netlify",
+    "enterprise",
+    "pricing",
+    "ui update",
+    "patch",
+    "hotfix",
+    "changelog",
+    "dependabot",
+    "memu"
+  ],
+  "preferred_languages": [
+    "python",
+    "typescript",
+    "javascript",
+    "rust",
+    "go"
+  ],
+  "min_stars": 50,
+  "hide_enterprise": true
+}

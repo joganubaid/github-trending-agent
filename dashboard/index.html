@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Trending Agent Dashboard</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="bg-gray-50">
+  <div id="app" class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">
+              🤖 GitHub Trending Agent
+            </h1>
+            <p class="mt-1 text-sm text-gray-500">
+              Daily trending repository dashboard for new developers
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <button onclick="refreshData()" 
+              class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-indigo-600 transition">
+              🔄 Refresh
+            </button>
+            <button onclick="runAgent()" 
+              class="px-4 py-2 bg-success text-white rounded-lg hover:bg-green-600 transition">
+              ▶️ Run Agent
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div id="stats-grid" class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <!-- Stats will be inserted here -->
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-lg shadow p-4 mb-8">
+        <div class="flex gap-4 items-center">
+          <label class="text-sm font-medium text-gray-700">Filter by status:</label>
+          <select id="status-filter" onchange="filterHistory()" 
+            class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+            <option value="all">All</option>
+            <option value="success">Success</option>
+            <option value="error">Error</option>
+            <option value="pending">Pending</option>
+          </select>
+          
+          <label class="text-sm font-medium text-gray-700 ml-4">Search:</label>
+          <input type="text" id="search-input" oninput="filterHistory()" 
+            placeholder="Search repos..." 
+            class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary">
+        </div>
+      </div>
+
+      <!-- History Timeline -->
+      <div id="history-container" class="space-y-4">
+        <!-- History entries will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

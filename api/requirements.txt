@@ -1,0 +1,22 @@
+# Core Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.6
+
+# HTTP & Parsing
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=5.0.0
+httpx>=0.26.0
+
+# Monitoring & Metrics (optional, for enterprise features)
+prometheus-client>=0.19.0
+
+# Scheduling (optional, for cron jobs)
+apscheduler>=3.10.0
+
+# Redis client (optional, for caching)
+redis>=5.0.0
+
+# Sentry (optional, for error tracking)
+# sentry-sdk[fastapi]>=1.39.0
