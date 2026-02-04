@@ -27,11 +27,15 @@ export class PythonBridge {
   async callService(
     service: string,
     method: string,
-    args: Record<string, any>
+    args: Record<string, any>,
+    constructorArgs?: Record<string, any>
   ): Promise<AgentResponse> {
     return new Promise((resolve, reject) => {
       // Convert TypeScript args to Python kwargs format
       const argsJson = JSON.stringify(args);
+      const constructorArgsStr = constructorArgs 
+        ? this.formatConstructorArgs(constructorArgs)
+        : this.getServiceConstructorArgs(service);
       
       const script = `
 import sys
@@ -45,7 +49,7 @@ try:
     args = json.loads('${argsJson.replace(/'/g, "\\'")}')
     
     # Create service instance
-    service = ${this.capitalize(service)}(${this.getServiceConstructorArgs(service)})
+    service = ${this.capitalize(service)}(${constructorArgsStr})
     
     # Call method
     result = service.${method}(**args)
@@ -99,6 +103,22 @@ except Exception as e:
         reject(new Error(`Failed to spawn Python process: ${err.message}`));
       });
     });
+  }
+
+  /**
+   * Format constructor arguments as Python kwargs
+   */
+  private formatConstructorArgs(args: Record<string, any>): string {
+    const parts = Object.entries(args).map(([key, value]) => {
+      if (value === null) {
+        return `${key}=None`;
+      } else if (typeof value === 'string') {
+        return `${key}='${value}'`;
+      } else {
+        return `${key}=${value}`;
+      }
+    });
+    return parts.join(', ');
   }
 
   /**

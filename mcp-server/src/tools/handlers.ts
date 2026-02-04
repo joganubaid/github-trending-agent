@@ -22,13 +22,19 @@ export async function handleFetchTrending(args: {
   limit?: number;
   min_stars?: number;
 }): Promise<AgentResponse<TrendingResponse>> {
-  // Note: The Python TrendingService.fetch() takes keywords and limit
-  // We'll need to pass language via the constructor
-  // For now, we'll call with the available parameters
-  return bridge.callService('trending_service', 'fetch', {
-    keywords: null,
-    limit: args.limit || 10
-  });
+  // Pass language and since to the service constructor, then call fetch with limit
+  return bridge.callService(
+    'trending_service',
+    'fetch',
+    {
+      keywords: null,
+      limit: args.limit || 10
+    },
+    {
+      language: args.language || null,
+      since: args.since || 'daily'
+    }
+  );
 }
 
 export async function handleCloneRepo(args: {
