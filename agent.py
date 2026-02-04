@@ -5,6 +5,8 @@ GitHub Trending Agent - Automatically clone and test trending repositories
 
 import os
 import json
+import sys
+import argparse
 import subprocess
 import shutil
 import logging
@@ -13,6 +15,11 @@ from datetime import datetime
 
 from utils.validation import validate_github_url, validate_repo_name, sanitize_path_component
 from utils.platform import get_pip_path, get_default_workspace
+
+# Import new service layer
+from core.models.config import AppConfig
+from core.services.processor_service import ProcessorService
+from core.models.response import AgentResponse
 
 class GitHubTrendingAgent:
     def __init__(self, config_file="config.json"):
@@ -378,7 +385,147 @@ class GitHubTrendingAgent:
         logging.info(f"  Total processed: {total}")
         logging.info(f"  ✅ Successful: {success}")
         logging.info(f"  ❌ Failed: {failed}")
+    
+    def process_trending_with_services(
+        self, 
+        language=None, 
+        since='daily', 
+        limit=None,
+        keywords=None,
+        output_format='pretty'
+    ) -> AgentResponse:
+        """
+        Process trending repositories using the new service layer.
+        
+        Args:
+            language: Programming language filter
+            since: Time period (daily, weekly, monthly)
+            limit: Maximum number of repositories to process
+            keywords: Keywords to filter repositories
+            output_format: Output format ('json' or 'pretty')
+            
+        Returns:
+            AgentResponse with processing results
+        """
+        # Initialize processor service
+        processor = ProcessorService(
+            workspace=self.workspace,
+            timeout=self.timeout
+        )
+        
+        # Process trending repos
+        response = processor.process_trending(
+            language=language,
+            since=since,
+            limit=limit or self.max_repos,
+            keywords=keywords,
+            skip_existing=True
+        )
+        
+        # Output based on format
+        if output_format == 'json':
+            print(json.dumps(response.to_dict(), indent=2))
+        else:
+            self._print_pretty_response(response)
+        
+        return response
+    
+    def _print_pretty_response(self, response: AgentResponse):
+        """Print response in human-readable format."""
+        if not response.success:
+            logging.error(f"❌ Error: {response.error_message}")
+            logging.error(f"   Code: {response.error_code.value if response.error_code else 'UNKNOWN'}")
+            return
+        
+        data = response.data
+        summary = data.get('summary', {})
+        
+        logging.info("\n" + "="*60)
+        logging.info("🎉 Processing Complete!")
+        logging.info("="*60)
+        logging.info(f"📊 Summary:")
+        logging.info(f"  Total fetched: {summary.get('total_fetched', 0)}")
+        logging.info(f"  ✅ Successful: {summary.get('successful', 0)}")
+        logging.info(f"  ❌ Build failed: {summary.get('build_failed', 0)}")
+        logging.info(f"  ⏭️  Skipped: {summary.get('skipped', 0)}")
+        logging.info(f"  ❗ Failed: {summary.get('failed', 0)}")
+        logging.info(f"⏱️  Duration: {response.metadata.duration_ms}ms")
+        logging.info("="*60)
+
+def main():
+    """Main entry point with CLI argument support."""
+    parser = argparse.ArgumentParser(
+        description='GitHub Trending Agent - Process trending repositories'
+    )
+    parser.add_argument(
+        '--format',
+        choices=['json', 'pretty'],
+        default='pretty',
+        help='Output format (json for AI, pretty for humans)'
+    )
+    parser.add_argument(
+        '--config',
+        default='config.json',
+        help='Path to configuration file'
+    )
+    parser.add_argument(
+        '--language',
+        help='Programming language filter'
+    )
+    parser.add_argument(
+        '--since',
+        choices=['daily', 'weekly', 'monthly'],
+        default='daily',
+        help='Time period for trending repos'
+    )
+    parser.add_argument(
+        '--limit',
+        type=int,
+        help='Maximum number of repositories to process'
+    )
+    parser.add_argument(
+        '--legacy',
+        action='store_true',
+        help='Use legacy processing method'
+    )
+    parser.add_argument(
+        '--repos-file',
+        default='trending_repos.json',
+        help='JSON file with repositories to process (legacy mode only)'
+    )
+    
+    args = parser.parse_args()
+    
+    # Initialize agent
+    agent = GitHubTrendingAgent(config_file=args.config)
+    
+    # Use legacy or new processing
+    if args.legacy:
+        # Legacy mode - process from repos file
+        agent.run(args.repos_file)
+    else:
+        # New mode - use service layer
+        # Get keywords from config
+        keywords = agent.config.get('trending_settings', {}).get('keywords', [])
+        
+        # Use command line args or config
+        language = args.language or agent.config.get('trending_settings', {}).get('language')
+        since = args.since
+        limit = args.limit
+        
+        agent.process_trending_with_services(
+            language=language,
+            since=since,
+            limit=limit,
+            keywords=keywords,
+            output_format=args.format
+        )
 
 if __name__ == "__main__":
-    agent = GitHubTrendingAgent()
-    agent.run('trending_repos.json')
+    if len(sys.argv) > 1:
+        # Use new CLI with arguments
+        main()
+    else:
+        # Backward compatibility - use legacy mode
+        agent = GitHubTrendingAgent()
+        agent.run('trending_repos.json')
