@@ -58,3 +58,8 @@ bandit-report.json
 github-trending-workspace/
 .github-trending-workspace/
 
+# Database files
+data/*.db
+data/*.db-journal
+data/*.db-wal
+
