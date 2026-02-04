@@ -103,7 +103,7 @@ export class DeploymentEngine {
       const content = await fs.readFile(envExamplePath, 'utf-8');
       const matches = content.match(/^([A-Z_]+)=/gm);
       if (matches) {
-        envVars.push(...matches.map(m => m.replace('=', '')));
+        envVars.push(...matches.map((m: string) => m.replace('=', '')));
       }
     }
 
