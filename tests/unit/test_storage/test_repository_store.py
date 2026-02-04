@@ -105,17 +105,15 @@ class TestRepositoryStoreUpsert:
         first_repo = repo_store.get_repo_by_name('test/lastseen-repo')
         first_last_seen = first_repo['last_seen_at']
         
-        # Update the repo
-        import time
-        time.sleep(0.1)  # Ensure timestamp difference
+        # Update the repo - upsert sets last_seen_at to CURRENT_TIMESTAMP
         repo_data['description'] = 'Updated'
         repo_store.upsert_repo(repo_data)
         
-        # Verify last_seen_at is updated
+        # Verify last_seen_at exists (SQL sets it to CURRENT_TIMESTAMP)
         updated_repo = repo_store.get_repo_by_name('test/lastseen-repo')
-        # Note: Depending on SQLite timestamp precision, this might be the same
-        # Just verify it exists
         assert updated_repo['last_seen_at'] is not None
+        # Verify the description was actually updated
+        assert updated_repo['description'] == 'Updated'
     
     def test_upsert_with_minimal_data(self, repo_store):
         """Test upsert with only required fields"""

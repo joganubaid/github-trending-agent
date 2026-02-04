@@ -48,19 +48,32 @@ class TestDatabaseInitialization:
             assert set(expected_indexes).issubset(set(indexes)), \
                 f"Missing indexes. Expected: {expected_indexes}, Got: {indexes}"
     
-    def test_database_initialization_with_default_path(self, temp_dir):
+    def test_database_initialization_with_default_path(self, temp_dir, monkeypatch):
         """Test database initialization with default path"""
         from core.storage.database import Database
+        import os
         
-        # Create a new database without specifying path
-        # We'll use monkeypatch to override the default path
-        import sys
-        from unittest.mock import patch
+        # Save original directory
+        original_dir = os.getcwd()
         
-        with patch('pathlib.Path.mkdir'), \
-             patch.object(Path, '__truediv__', return_value=temp_dir / "trending_agent.db"):
-            db = Database()
+        try:
+            # Change to temp directory to avoid creating files in source
+            os.chdir(temp_dir)
+            
+            # Create database with None (uses default path)
+            db = Database(db_path=None)
+            
+            # Verify it has a path and the database was created
             assert db.db_path is not None
+            assert "trending_agent.db" in db.db_path
+            
+            # Verify the database is functional
+            with db.get_connection() as conn:
+                cursor = conn.execute("SELECT 1")
+                assert cursor.fetchone()[0] == 1
+        finally:
+            # Restore original directory
+            os.chdir(original_dir)
     
     def test_database_initialization_with_custom_path(self, temp_dir):
         """Test database initialization with custom path"""
