@@ -343,8 +343,9 @@ class TestBuildService:
             
             response = service.build(project_dir, 'docker')
         
-        assert response.success is True or response.data.get('skipped') is True
-        if response.success and not response.data.get('skipped'):
+        # Build may succeed or be skipped if docker not available
+        assert response.success is True
+        if not response.data.get('skipped'):
             assert response.data['success'] is True
     
     def test_docker_build_with_compose(self, temp_dir):

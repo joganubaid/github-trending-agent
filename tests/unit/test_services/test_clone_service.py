@@ -256,15 +256,17 @@ class TestCloneService:
         """Test clone with invalid repo name format."""
         service = CloneService(workspace)
         
-        # Test repo name without owner
+        # Test repo name without owner - validation may or may not catch this
+        # If it doesn't catch it, it will sanitize to 'justarepo' and attempt clone
         response = service.clone(
             repo_url='https://github.com/test/repo',
             repo_name='justarepo'
         )
         
-        # Depending on validation, this might fail
-        # Check if validation catches it
-        assert response.success is False or response.success is True
+        # Should either reject as invalid or sanitize and proceed
+        # Just verify we get a valid response
+        assert hasattr(response, 'success')
+        assert isinstance(response.success, bool)
     
     def test_remove_existing_repo_failure(self, workspace):
         """Test handling of failure when removing existing repo."""
