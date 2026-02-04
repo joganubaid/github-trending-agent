@@ -20,16 +20,18 @@ logger = logging.getLogger(__name__)
 class ProcessorService:
     """Main orchestrator for processing trending repositories."""
     
-    def __init__(self, workspace: Path, timeout: int = 300):
+    def __init__(self, workspace: Path, timeout: int = 300, storage_service=None):
         """
         Initialize the processor service.
         
         Args:
             workspace: Workspace directory for cloning repos
             timeout: Timeout for operations in seconds
+            storage_service: Optional storage service for database persistence
         """
         self.workspace = Path(workspace)
         self.timeout = timeout
+        self.storage_service = storage_service
         
         # Initialize services
         self.clone_service = CloneService(workspace)
@@ -126,6 +128,10 @@ class ProcessorService:
                 return fetch_response
             
             repos_data = fetch_response.data['repos']
+            
+            # Save trending repos to database if storage service is available
+            if self.storage_service:
+                self.storage_service.save_trending_repos(repos_data, period=since)
             
             logger.info(f"Processing {len(repos_data)} trending repositories")
             
@@ -236,6 +242,22 @@ class ProcessorService:
                         processed_repo.errors.append(build_response.error_message)
                     
                     processed_repos.append(processed_repo)
+                    
+                    # Save to database if storage service is available
+                    if self.storage_service:
+                        status_map = {
+                            RepoState.BUILD_SUCCESS.value: 'success',
+                            RepoState.BUILD_FAILED.value: 'failed',
+                            RepoState.SKIPPED.value: 'skipped'
+                        }
+                        self.storage_service.save_processing_result(
+                            repo_name=repo_name,
+                            status=status_map.get(processed_repo.state, 'unknown'),
+                            project_type=project_type,
+                            has_docker=has_docker,
+                            setup_output=processed_repo.setup_output,
+                            errors=processed_repo.errors
+                        )
                 
                 except Exception as e:
                     logger.error(f"Error processing {repo_name}: {e}", exc_info=True)

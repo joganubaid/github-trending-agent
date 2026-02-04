@@ -550,8 +550,9 @@ def main():
         # Get keywords from config
         keywords = agent.config.get('trending_settings', {}).get('keywords', [])
         
-        # Initialize processor service
-        processor = ProcessorService(workspace=agent.workspace, timeout=agent.timeout)
+        # Initialize processor service with storage
+        processor = ProcessorService(workspace=agent.workspace, timeout=agent.timeout, 
+                                     storage_service=storage)
         
         if args.format == 'pretty':
             with cli.create_progress() as progress:
@@ -570,22 +571,6 @@ def main():
                 limit=args.limit,
                 keywords=keywords
             )
-        
-        # Save to database
-        if response.success:
-            data = response.data
-            # Save trending repos
-            if data.get('processed'):
-                for repo in data['processed']:
-                    # Save processing result
-                    storage.save_processing_result(
-                        repo_name=repo.get('name'),
-                        status=repo.get('state'),
-                        project_type=repo.get('project_type'),
-                        has_docker=repo.get('has_docker', False),
-                        setup_output=repo.get('setup_output', ''),
-                        errors=repo.get('errors', [])
-                    )
         
         if args.format == 'json':
             print(json.dumps(response.to_dict(), indent=2))
