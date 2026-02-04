@@ -1,6 +1,6 @@
 {
   "agent_settings": {
-    "workspace_directory": "C:\\github-trending-workspace",
+    "workspace_directory": null,
     "max_repos_per_run": 2,
     "timeout_seconds": 600,
     "cleanup_after_test": false

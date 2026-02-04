@@ -5,10 +5,17 @@ Fetches trending repos from GitHub with full filter support
 
 import requests
 from bs4 import BeautifulSoup
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import List, Optional, Dict, Any
 import json
+import time
+import logging
+import os
 from pathlib import Path
+
+from utils.validation import validate_github_url, validate_url
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).parent.parent.parent / "data"
 
@@ -39,9 +46,101 @@ PROGRAMMING_LANGUAGES = [
 class TrendingService:
     def __init__(self):
         self.base_url = "https://github.com/trending"
+        self.api_base_url = "https://api.github.com"
         self.headers = {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
         }
+        self.github_token = os.environ.get('GITHUB_TOKEN')
+        self.max_retries = 3
+        self.retry_delay = 2
+        self.rate_limit_delay = 1
+    
+    def _get_api_headers(self):
+        """Get headers for API requests"""
+        headers = self.headers.copy()
+        if self.github_token:
+            headers['Authorization'] = f'token {self.github_token}'
+        return headers
+    
+    def _retry_request(self, url, headers, timeout=30):
+        """Make a request with retry logic and exponential backoff"""
+        for attempt in range(self.max_retries):
+            try:
+                response = requests.get(url, headers=headers, timeout=timeout)
+                response.raise_for_status()
+                
+                # Rate limiting
+                if 'X-RateLimit-Remaining' in response.headers:
+                    remaining = int(response.headers['X-RateLimit-Remaining'])
+                    if remaining < 10:
+                        logger.warning(f"API rate limit low: {remaining} requests remaining")
+                        time.sleep(self.rate_limit_delay * 2)
+                
+                return response
+            except requests.RequestException as e:
+                logger.warning(f"Request attempt {attempt + 1} failed: {e}")
+                if attempt < self.max_retries - 1:
+                    delay = self.retry_delay * (2 ** attempt)
+                    logger.info(f"Retrying in {delay} seconds...")
+                    time.sleep(delay)
+                else:
+                    raise
+        return None
+    
+    def _fetch_api_fallback(self, language=None, since="daily", min_stars=100):
+        """Fetch trending repositories using GitHub API as fallback"""
+        logger.info("Using GitHub API fallback")
+        
+        # Determine date for "since" parameter
+        now = datetime.now()
+        if since == 'daily':
+            since_date = (now - timedelta(days=1)).strftime('%Y-%m-%d')
+        elif since == 'weekly':
+            since_date = (now - timedelta(days=7)).strftime('%Y-%m-%d')
+        else:  # monthly
+            since_date = (now - timedelta(days=30)).strftime('%Y-%m-%d')
+        
+        # Build API query
+        query_parts = [f'pushed:>{since_date}', f'stars:>{min_stars}']
+        if language:
+            query_parts.append(f'language:{language}')
+        
+        query = ' '.join(query_parts)
+        url = f"{self.api_base_url}/search/repositories?q={query}&sort=stars&order=desc&per_page=30"
+        
+        try:
+            response = self._retry_request(url, self._get_api_headers())
+            data = response.json()
+            
+            repos = []
+            for item in data.get('items', []):
+                repo_url = item['html_url']
+                
+                # Validate URL
+                if not validate_github_url(repo_url):
+                    logger.warning(f"Invalid URL from API: {repo_url}")
+                    continue
+                
+                repos.append({
+                    'name': item['full_name'],
+                    'url': repo_url,
+                    'description': item.get('description', ''),
+                    'language': item.get('language', 'Unknown'),
+                    'language_color': '#8b949e',
+                    'stars_today': 'N/A',
+                    'total_stars': str(item.get('stargazers_count', 0)),
+                    'forks': str(item.get('forks_count', 0)),
+                    'built_by': [],
+                    'fetched_at': datetime.now().isoformat()
+                })
+            
+            # Rate limiting
+            time.sleep(self.rate_limit_delay)
+            
+            return repos
+        except Exception as e:
+            logger.error(f"API fetch failed: {e}")
+            return []
     
     def get_available_filters(self) -> Dict[str, Any]:
         """Return all available filter options"""
@@ -93,18 +192,31 @@ class TrendingService:
         if params:
             url += "?" + "&".join(params)
         
+        # Validate URL
+        if not validate_url(url):
+            logger.error(f"Invalid URL: {url}")
+            return self._fetch_api_fallback(language, since, min_stars)
+        
         try:
-            response = requests.get(url, headers=self.headers, timeout=30)
-            response.raise_for_status()
+            response = self._retry_request(url, self.headers)
             repos = self._parse_trending(response.content)
+            
+            # If no repos found, try API fallback
+            if not repos:
+                logger.warning("No repos found via scraping, trying API fallback")
+                return self._fetch_api_fallback(language, since, min_stars)
             
             # Apply additional filters
             repos = self._apply_filters(repos, min_stars, sort_by, topic)
             
+            # Rate limiting
+            time.sleep(self.rate_limit_delay)
+            
             return repos
         except Exception as e:
-            print(f"Error fetching trending: {e}")
-            return []
+            logger.error(f"Error fetching trending: {e}")
+            logger.info("Trying API fallback...")
+            return self._fetch_api_fallback(language, since, min_stars)
     
     def _parse_trending(self, html_content: bytes) -> List[dict]:
         """Parse GitHub trending page HTML"""
@@ -123,6 +235,13 @@ class TrendingService:
                 if not repo_link:
                     continue
                 repo_name = repo_link['href'].strip('/')
+                
+                repo_url = f"https://github.com/{repo_name}"
+                
+                # Validate URL
+                if not validate_github_url(repo_url):
+                    logger.warning(f"Invalid repository URL: {repo_url}")
+                    continue
                 
                 # Get description
                 desc_elem = article.find('p', class_='col-9')
@@ -168,7 +287,7 @@ class TrendingService:
                 
                 repos.append({
                     'name': repo_name,
-                    'url': f"https://github.com/{repo_name}",
+                    'url': repo_url,
                     'description': description,
                     'language': language,
                     'language_color': lang_color,
@@ -179,6 +298,7 @@ class TrendingService:
                     'fetched_at': datetime.now().isoformat()
                 })
             except Exception as e:
+                logger.warning(f"Error parsing article: {e}")
                 continue
         
         return repos
