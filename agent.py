@@ -7,14 +7,28 @@ import os
 import json
 import subprocess
 import shutil
+import logging
 from pathlib import Path
 from datetime import datetime
 
+from utils.validation import validate_github_url, validate_repo_name, sanitize_path_component
+from utils.platform import get_pip_path, get_default_workspace
+
 class GitHubTrendingAgent:
     def __init__(self, config_file="config.json"):
+        # Setup logging
+        self._setup_logging()
+        
         # Load configuration
         self.config = self.load_config(config_file)
-        self.workspace = Path(self.config.get("agent_settings", {}).get("workspace_directory", "C:\\github-trending-workspace"))
+        
+        # Use cross-platform workspace path
+        workspace_dir = self.config.get("agent_settings", {}).get("workspace_directory")
+        if workspace_dir:
+            self.workspace = Path(workspace_dir)
+        else:
+            self.workspace = get_default_workspace()
+        
         self.workspace.mkdir(exist_ok=True)
         self.results_file = self.workspace / "test_results.json"
         self.results = self.load_results()
@@ -24,7 +38,25 @@ class GitHubTrendingAgent:
         
         # Check available tools
         self.available_tools = self.detect_available_tools()
-        print(f"🔧 Available tools: {', '.join(self.available_tools) or 'Python only'}")
+        logging.info(f"🔧 Available tools: {', '.join(self.available_tools) or 'Python only'}")
+    
+    def _setup_logging(self):
+        """Setup logging configuration"""
+        log_level = os.environ.get('LOG_LEVEL', 'INFO').upper()
+        
+        # Create logs directory
+        log_dir = Path(__file__).parent / "logs"
+        log_dir.mkdir(exist_ok=True)
+        
+        # Configure logging
+        logging.basicConfig(
+            level=getattr(logging, log_level, logging.INFO),
+            format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+            handlers=[
+                logging.FileHandler(log_dir / 'agent.log'),
+                logging.StreamHandler()
+            ]
+        )
     
     def load_config(self, config_file):
         """Load configuration from JSON file"""
@@ -46,10 +78,12 @@ class GitHubTrendingAgent:
         
         for tool, cmd in tool_checks.items():
             try:
-                subprocess.run(cmd, capture_output=True, timeout=10)
+                subprocess.run(cmd, capture_output=True, timeout=10, check=False)
                 tools.append(tool)
-            except:
-                pass
+            except (subprocess.SubprocessError, FileNotFoundError, OSError) as e:
+                logging.debug(f"Tool {tool} not available: {e}")
+            except Exception as e:
+                logging.warning(f"Unexpected error checking {tool}: {e}")
         
         return tools
         
@@ -67,24 +101,41 @@ class GitHubTrendingAgent:
     
     def clone_repo(self, repo_url, repo_name):
         """Clone a GitHub repository"""
-        repo_path = self.workspace / repo_name.replace('/', '_')
+        # Validate URL and repo name for security
+        if not validate_github_url(repo_url):
+            logging.error(f"❌ Invalid GitHub URL: {repo_url}")
+            return None
+        
+        if not validate_repo_name(repo_name):
+            logging.error(f"❌ Invalid repository name: {repo_name}")
+            return None
+        
+        # Sanitize the repo name for safe path creation
+        safe_name = sanitize_path_component(repo_name)
+        repo_path = self.workspace / safe_name
         
         # Skip if already tested
         if repo_name in self.results:
-            print(f"⏭️  Skipping {repo_name} - already tested")
+            logging.info(f"⏭️  Skipping {repo_name} - already tested")
             return None
         
         # Remove if exists
         if repo_path.exists():
             shutil.rmtree(repo_path)
         
-        print(f"📥 Cloning {repo_name}...")
+        logging.info(f"📥 Cloning {repo_name}...")
         try:
             subprocess.run(['git', 'clone', repo_url, str(repo_path)], 
                          check=True, capture_output=True, timeout=300)
             return repo_path
+        except subprocess.TimeoutExpired:
+            logging.error(f"❌ Clone timeout for {repo_name}")
+            return None
+        except subprocess.SubprocessError as e:
+            logging.error(f"❌ Failed to clone {repo_name}: {e}")
+            return None
         except Exception as e:
-            print(f"❌ Failed to clone: {e}")
+            logging.error(f"❌ Unexpected error cloning {repo_name}: {e}")
             return None
     
     def detect_project_type(self, repo_path):
@@ -127,7 +178,7 @@ class GitHubTrendingAgent:
     
     def setup_and_run(self, repo_path, project_info):
         """Setup and run the project"""
-        print(f"🔧 Project type: {project_info['type']}")
+        logging.info(f"🔧 Project type: {project_info['type']}")
         
         result = {
             'success': False,
@@ -141,12 +192,12 @@ class GitHubTrendingAgent:
             # Docker setup
             if project_info['docker']:
                 if 'docker' not in self.available_tools:
-                    print("⏭️  Skipping Docker - Docker not installed")
+                    logging.info("⏭️  Skipping Docker - Docker not installed")
                     result['skipped'] = True
                     result['errors'].append("Docker not installed")
                     return result
                     
-                print("🐳 Running with Docker...")
+                logging.info("🐳 Running with Docker...")
                 if (repo_path / 'docker-compose.yml').exists():
                     cmd = ['docker-compose', 'up', '-d']
                 else:
@@ -160,28 +211,30 @@ class GitHubTrendingAgent:
             # Node.js setup
             elif project_info['type'] == 'nodejs':
                 if 'npm' not in self.available_tools:
-                    print("⏭️  Skipping Node.js - npm not installed")
+                    logging.info("⏭️  Skipping Node.js - npm not installed")
                     result['skipped'] = True
                     result['errors'].append("npm not installed. Install Node.js from https://nodejs.org")
                     return result
                     
-                print("📦 Installing Node.js dependencies...")
+                logging.info("📦 Installing Node.js dependencies...")
                 proc = subprocess.run(['npm', 'install'], cwd=repo_path, 
                                     capture_output=True, text=True, timeout=self.timeout)
                 result['setup_output'] = proc.stdout + proc.stderr
                 
                 if proc.returncode == 0:
                     result['success'] = True
-                    print("✅ Dependencies installed (skipping dev server start)")
+                    logging.info("✅ Dependencies installed (skipping dev server start)")
             
             # Python setup (always available)
             elif project_info['type'] == 'python':
-                print("🐍 Setting up Python environment...")
+                logging.info("🐍 Setting up Python environment...")
                 subprocess.run(['python', '-m', 'venv', 'venv'], 
                              cwd=repo_path, timeout=self.timeout)
                 
                 if 'requirements.txt' in project_info['setup_files']:
-                    pip_cmd = str(repo_path / 'venv' / 'Scripts' / 'pip.exe')
+                    # Use cross-platform pip path
+                    venv_path = repo_path / 'venv'
+                    pip_cmd = str(get_pip_path(venv_path))
                     proc = subprocess.run([pip_cmd, 'install', '-r', 'requirements.txt'],
                                         cwd=repo_path, capture_output=True, 
                                         text=True, timeout=self.timeout)
@@ -194,12 +247,12 @@ class GitHubTrendingAgent:
             # Go setup
             elif project_info['type'] == 'go':
                 if 'go' not in self.available_tools:
-                    print("⏭️  Skipping Go - go not installed")
+                    logging.info("⏭️  Skipping Go - go not installed")
                     result['skipped'] = True
                     result['errors'].append("Go not installed. Install from https://go.dev")
                     return result
                     
-                print("🔷 Building Go project...")
+                logging.info("🔷 Building Go project...")
                 proc = subprocess.run(['go', 'build'], cwd=repo_path,
                                     capture_output=True, text=True, timeout=self.timeout)
                 result['setup_output'] = proc.stdout + proc.stderr
@@ -208,12 +261,12 @@ class GitHubTrendingAgent:
             # Rust setup
             elif project_info['type'] == 'rust':
                 if 'cargo' not in self.available_tools:
-                    print("⏭️  Skipping Rust - cargo not installed")
+                    logging.info("⏭️  Skipping Rust - cargo not installed")
                     result['skipped'] = True
                     result['errors'].append("Rust not installed. Install from https://rustup.rs")
                     return result
                     
-                print("🦀 Building Rust project...")
+                logging.info("🦀 Building Rust project...")
                 proc = subprocess.run(['cargo', 'build'], cwd=repo_path,
                                     capture_output=True, text=True, timeout=self.timeout)
                 result['setup_output'] = proc.stdout + proc.stderr
@@ -221,16 +274,16 @@ class GitHubTrendingAgent:
             
             # Unknown project type
             else:
-                print("⏭️  Unknown project type - just cloned")
+                logging.info("⏭️  Unknown project type - just cloned")
                 result['success'] = True
                 result['setup_output'] = "Repository cloned. No setup needed."
         
         except subprocess.TimeoutExpired:
             result['errors'].append("Command timed out")
-            print("⏱️  Command timed out")
+            logging.warning("⏱️  Command timed out")
         except Exception as e:
             result['errors'].append(str(e))
-            print(f"❌ Error: {e}")
+            logging.error(f"❌ Error: {e}")
         
         return result
     
@@ -239,10 +292,10 @@ class GitHubTrendingAgent:
         repo_name = repo_data['name']
         repo_url = repo_data['url']
         
-        print(f"\n{'='*60}")
-        print(f"Processing: {repo_name}")
-        print(f"Description: {repo_data['description'][:80]}...")
-        print(f"{'='*60}")
+        logging.info(f"\n{'='*60}")
+        logging.info(f"Processing: {repo_name}")
+        logging.info(f"Description: {repo_data['description'][:80]}...")
+        logging.info(f"{'='*60}")
         
         # Clone the repo
         repo_path = self.clone_repo(repo_url, repo_name)
@@ -256,7 +309,7 @@ class GitHubTrendingAgent:
         
         # Detect project type
         project_info = self.detect_project_type(repo_path)
-        print(f"📋 Detected files: {', '.join(project_info['setup_files'])}")
+        logging.info(f"📋 Detected files: {', '.join(project_info['setup_files'])}")
         
         # Setup and run
         test_result = self.setup_and_run(repo_path, project_info)
@@ -274,14 +327,14 @@ class GitHubTrendingAgent:
         
         # Print summary
         if test_result['success']:
-            print(f"✅ Successfully set up {repo_name}")
+            logging.info(f"✅ Successfully set up {repo_name}")
         else:
-            print(f"⚠️  Setup completed with issues")
+            logging.warning(f"⚠️  Setup completed with issues")
     
     def run(self, repos_file='trending_repos.json'):
         """Run the agent on all trending repos"""
         if not os.path.exists(repos_file):
-            print(f"❌ File not found: {repos_file}")
+            logging.error(f"❌ File not found: {repos_file}")
             return
         
         with open(repos_file, 'r') as f:
@@ -291,16 +344,16 @@ class GitHubTrendingAgent:
         new_repos = [r for r in repos if r['name'] not in self.results]
         
         if not new_repos:
-            print("✅ All repos already processed! Run fetch_trending.py to get new repos.")
+            logging.info("✅ All repos already processed! Run fetch_trending.py to get new repos.")
             return
         
         # Limit to max_repos
         repos_to_process = new_repos[:self.max_repos]
         
-        print(f"🤖 GitHub Trending Agent Started")
-        print(f"📊 Found {len(repos)} repos, {len(new_repos)} new, processing {len(repos_to_process)}")
-        print(f"📁 Workspace: {self.workspace}")
-        print(f"⚙️  Max repos per run: {self.max_repos}\n")
+        logging.info(f"🤖 GitHub Trending Agent Started")
+        logging.info(f"📊 Found {len(repos)} repos, {len(new_repos)} new, processing {len(repos_to_process)}")
+        logging.info(f"📁 Workspace: {self.workspace}")
+        logging.info(f"⚙️  Max repos per run: {self.max_repos}\n")
         
         processed = 0
         for repo in repos_to_process:
@@ -308,11 +361,11 @@ class GitHubTrendingAgent:
                 self.process_repo(repo)
                 processed += 1
             except Exception as e:
-                print(f"❌ Unexpected error: {e}")
+                logging.error(f"❌ Unexpected error: {e}", exc_info=True)
         
-        print(f"\n{'='*60}")
-        print(f"🎉 Agent completed!")
-        print(f"📊 Results saved to: {self.results_file}")
+        logging.info(f"\n{'='*60}")
+        logging.info(f"🎉 Agent completed!")
+        logging.info(f"📊 Results saved to: {self.results_file}")
         self.print_summary()
     
     def print_summary(self):
@@ -321,10 +374,10 @@ class GitHubTrendingAgent:
         success = sum(1 for r in self.results.values() if r['status'] == 'success')
         failed = total - success
         
-        print(f"\n📈 Summary:")
-        print(f"  Total processed: {total}")
-        print(f"  ✅ Successful: {success}")
-        print(f"  ❌ Failed: {failed}")
+        logging.info(f"\n📈 Summary:")
+        logging.info(f"  Total processed: {total}")
+        logging.info(f"  ✅ Successful: {success}")
+        logging.info(f"  ❌ Failed: {failed}")
 
 if __name__ == "__main__":
     agent = GitHubTrendingAgent()

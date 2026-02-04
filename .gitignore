@@ -39,3 +39,22 @@ yarn-error.log
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Test coverage
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.pytest_cache/
+
+# Security reports
+bandit-report.json
+
+# Workspace
+github-trending-workspace/
+.github-trending-workspace/
+
