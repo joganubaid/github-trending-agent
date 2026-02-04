@@ -17,8 +17,8 @@ export class PythonBridge {
 
   constructor(pythonPath = 'python', corePath?: string) {
     this.pythonPath = pythonPath;
-    // Default to parent directory of mcp-server (repository root)
-    this.corePath = corePath || path.resolve(__dirname, '..', '..', '..');
+    // Default to repository root (parent of dist directory)
+    this.corePath = corePath || path.resolve(__dirname, '..', '..');
   }
 
   /**
