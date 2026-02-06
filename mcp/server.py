@@ -16,16 +16,15 @@ import asyncio
 from pathlib import Path
 from typing import Any
 
-# Add API services to path
-API_PATH = Path(__file__).parent.parent / "api"
-sys.path.insert(0, str(API_PATH))
-
-from services.trending import TrendingService
-from services.analyzer import AnalyzerService
-from services.interests import InterestService
-from services.cloner import CloneService
-from services.runner import RunnerService
-from services.cleanup import CleanupService
+# Import from core services (single source of truth)
+from core.services import (
+    TrendingService,
+    AnalyzerService,
+    InterestService,
+    CloneService,
+    RunnerService,
+    CleanupService,
+)
 
 # Initialize services
 trending_service = TrendingService()

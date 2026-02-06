@@ -71,7 +71,7 @@ Add these MCP tools to your mcp/server.py for cleanup functionality
 # In the _execute_tool method, add these cases:
 
 elif name == "github_delete":
-    from services.cleanup import CleanupService
+    from core.services import CleanupService
     cleanup = CleanupService()
     
     repo_name = args["repo_name"]
@@ -81,7 +81,7 @@ elif name == "github_delete":
     return result
 
 elif name == "github_delete_multiple":
-    from services.cleanup import CleanupService
+    from core.services import CleanupService
     cleanup = CleanupService()
     
     repo_names = args["repo_names"]
@@ -89,7 +89,7 @@ elif name == "github_delete_multiple":
     return result
 
 elif name == "github_workspace_stats":
-    from services.cleanup import CleanupService
+    from core.services import CleanupService
     cleanup = CleanupService()
     
     stats = cleanup.get_workspace_stats()
@@ -101,7 +101,7 @@ elif name == "github_workspace_stats":
     }
 
 elif name == "github_clean_old":
-    from services.cleanup import CleanupService
+    from core.services import CleanupService
     cleanup = CleanupService()
     
     days = args.get("days", 7)
@@ -109,7 +109,7 @@ elif name == "github_clean_old":
     return result
 
 elif name == "github_clean_cache":
-    from services.cleanup import CleanupService
+    from core.services import CleanupService
     cleanup = CleanupService()
     
     result = cleanup.clean_cache()
