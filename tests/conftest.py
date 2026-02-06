@@ -10,9 +10,9 @@ import json
 from unittest.mock import Mock, MagicMock
 
 from core.models.config import AppConfig, AgentSettings, TrendingSettings
-from core.services.clone_service import CloneService
+from core.services.cloner import CloneService
 from core.services.build_service import BuildService
-from core.services.trending_service import TrendingService
+from core.services.trending import TrendingService
 from core.services.storage_service import StorageService
 from core.storage.database import Database
 from core.storage.repository import RepositoryStore

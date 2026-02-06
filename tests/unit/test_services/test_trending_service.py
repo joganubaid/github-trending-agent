@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch, MagicMock
 import time
 from requests.exceptions import RequestException, Timeout, ConnectionError
 
-from core.services.trending_service import TrendingService
+from core.services.trending import TrendingService
 from core.models.response import AgentResponse, ErrorCode
 from core.models.repo import Repository
 

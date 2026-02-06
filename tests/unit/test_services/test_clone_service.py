@@ -8,7 +8,7 @@ import subprocess
 import shutil
 from pathlib import Path
 
-from core.services.clone_service import CloneService
+from core.services.cloner import CloneService
 from core.models.response import AgentResponse, ErrorCode
 
 
