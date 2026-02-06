@@ -59,8 +59,7 @@ runner_service = RunnerService()
 cleanup_service = CleanupService()
 
 # Paths
-WEB_DIR = Path(__file__).parent.parent / "web"
-AGENT_UI_DIR = Path(__file__).parent.parent / "agent-ui"
+DASHBOARD_DIR = Path(__file__).parent.parent / "dashboard"
 DATA_DIR = Path(os.getenv("DATA_DIR", Path(__file__).parent.parent / "data"))
 
 # ============ Pydantic Models ============
@@ -471,34 +470,25 @@ async def delete_multiple_repos(repo_names: List[str]):
 
 @app.get("/")
 async def serve_ui():
-    """Serve the Developer UI"""
-    index_path = WEB_DIR / "index.html"
-    if index_path.exists():
-        return FileResponse(index_path)
+    """Serve the Dashboard UI (Vite-based)
+    
+    Note: The dashboard is a Vite app that should be run separately with:
+    cd dashboard && npm run dev
+    
+    For production, build the dashboard with:
+    cd dashboard && npm run build
+    Then serve the dist/ folder
+    """
     return JSONResponse(
-        content={'error': 'Web UI not found. Please check web/ directory.'},
-        status_code=404
+        content={
+            'message': 'GitHub Trending Agent API',
+            'version': '3.0.0',
+            'dashboard': 'Run dashboard separately: cd dashboard && npm run dev',
+            'docs': '/docs',
+            'health': '/health'
+        },
+        status_code=200
     )
-
-@app.get("/agent")
-async def serve_agent_ui():
-    """Serve the Agent UI"""
-    index_path = AGENT_UI_DIR / "index.html"
-    if index_path.exists():
-        return FileResponse(index_path)
-    return JSONResponse(
-        content={'error': 'Agent UI not found. Please check agent-ui/ directory.'},
-        status_code=404
-    )
-
-# Mount static files
-if WEB_DIR.exists():
-    app.mount("/css", StaticFiles(directory=WEB_DIR / "css"), name="css")
-    app.mount("/js", StaticFiles(directory=WEB_DIR / "js"), name="js")
-
-if AGENT_UI_DIR.exists():
-    app.mount("/agent/css", StaticFiles(directory=AGENT_UI_DIR / "css"), name="agent-css")
-    app.mount("/agent/js", StaticFiles(directory=AGENT_UI_DIR / "js"), name="agent-js")
 
 # ============ Webhook Endpoints (for n8n/Telegram) ============
 

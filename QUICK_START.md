@@ -26,10 +26,7 @@ run_agent.bat
 
 **Option 2: Step by Step**
 ```bash
-# Fetch trending repos
-python fetch_trending.py
-
-# Process them
+# Run the agent CLI
 python agent.py
 ```
 
@@ -40,12 +37,12 @@ Just say: "Run my GitHub trending agent"
 
 **View Results:**
 ```bash
-python analyze.py
+python skills/analyze_repo.py [repo-name]
 ```
 
-**List Cloned Repos:**
+**Check Trending:**
 ```bash
-python analyze.py list
+python agent.py --help
 ```
 
 **Ask Claude:**
@@ -83,14 +80,17 @@ python analyze.py list
 # Full pipeline
 run_agent.bat
 
-# Just fetch (no testing)
-python fetch_trending.py
+# Run the agent CLI
+python agent.py
 
-# Just analyze results  
-python analyze.py
+# Fetch trending repos  
+python skills/fetch_trending.py
 
-# List cloned repos
-python analyze.py list
+# Analyze a specific repo
+python skills/analyze_repo.py owner/repo
+
+# Clone a repo
+python skills/clone_repo.py owner/repo
 ```
 
 That's it! You're ready to automatically discover and test trending repos! 🎉

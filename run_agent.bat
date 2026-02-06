@@ -1,26 +1,17 @@
 @echo off
 REM GitHub Trending Agent Runner
-REM This script runs the complete pipeline
+REM This script runs the agent using the CLI
 
 echo ============================================
 echo GitHub Trending Agent
 echo ============================================
 echo.
 
-REM Step 1: Fetch trending repos
-echo [1/2] Fetching trending repositories...
-python fetch_trending.py
-if errorlevel 1 (
-    echo Error fetching repos!
-    pause
-    exit /b 1
-)
-
-echo.
-echo [2/2] Processing repositories...
+REM Run the agent CLI
+echo Running agent...
 python agent.py
 if errorlevel 1 (
-    echo Error processing repos!
+    echo Error running agent!
     pause
     exit /b 1
 )

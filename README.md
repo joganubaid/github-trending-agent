@@ -39,9 +39,8 @@ python main.py
 
 | UI | URL | Purpose |
 |----|-----|---------|
-| **Developer UI** | http://localhost:8000 | Browse, filter, clone |
-| **Agent UI** | http://localhost:8000/agent | Ollama task queue |
 | **API Docs** | http://localhost:8000/docs | Swagger docs |
+| **Dashboard** | Run separately: `cd dashboard && npm run dev` | Modern Vite + Tailwind UI |
 
 ---
 
@@ -79,7 +78,7 @@ python skills/check_deps.py --install go
 # Output: winget install GoLang.Go
 ```
 
-See [DEPENDENCIES.md](DEPENDENCIES.md) for full documentation.
+See [Dependencies Documentation](docs/architecture.md) for full documentation.
 
 ---
 
@@ -190,22 +189,30 @@ Edit `data/interests.json`:
 ## 📁 Project Structure
 
 ```
-C:\github-trending-agent\
-├── api/                    # FastAPI backend
-│   ├── main.py             # Server
-│   └── services/           # Core services
-├── web/                    # Developer UI
-├── agent-ui/               # Agent UI (Ollama)
-├── skills/                 # CLI skills
-│   ├── fetch_trending.py
-│   ├── analyze_repo.py
-│   └── clone_repo.py
-├── mcp/                    # MCP Server
-│   ├── server.py
-│   └── README.md
-├── data/                   # Storage
-├── .agent/workflows/       # Claude skill
-└── start.bat               # Launcher
+/
+├── README.md                ← Main documentation
+├── QUICK_START.md           ← Getting started
+├── LICENSE
+├── config.json              ← Configuration
+├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
+│
+├── docs/                    ← Organized documentation
+│   ├── architecture.md      ← Architecture guide
+│   ├── mcp-guide.md         ← MCP integration
+│   └── integration.md       ← Integration guide
+│
+├── agent.py                 ← Main CLI entry point
+├── core/                    ← Core business logic
+├── mcp/                     ← MCP Server (Python)
+├── api/                     ← FastAPI backend
+├── dashboard/               ← Frontend (Vite + Tailwind)
+├── utils/                   ← Utilities
+├── tests/                   ← Tests
+├── docker/                  ← Docker configs
+├── data/                    ← Data files
+└── skills/                  ← Skills (CLI scripts)
 ```
 
 ---
@@ -221,6 +228,15 @@ ollama serve
 ```
 
 Falls back to rule-based analysis if Ollama unavailable.
+
+---
+
+## 📚 Documentation
+
+- [Architecture Guide](docs/architecture.md) - Technical architecture and service layer
+- [MCP Integration Guide](docs/mcp-guide.md) - Model Context Protocol setup
+- [Integration Guide](docs/integration.md) - How to integrate with other systems
+- [Quick Start](QUICK_START.md) - Getting started guide
 
 ---
 
