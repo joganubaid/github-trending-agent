@@ -1,14 +1,14 @@
-# Core Refactoring: AI-Friendly Architecture
+# Architecture Guide
 
 ## Overview
 
-This document describes the new AI-friendly structured output and service layer architecture added to the GitHub Trending Agent.
+This document describes the architecture of the GitHub Trending Agent, including the structured output format, service layer, and core components.
 
-## Key Features
+## Core Components
 
 ### 1. Structured Response Format
 
-All operations now return a consistent `AgentResponse` structure with:
+All operations return a consistent `AgentResponse` structure with:
 - `success`: Boolean indicating operation success
 - `error`: Object with `code` and `message` (null if successful)
 - `data`: Operation-specific data
@@ -130,11 +130,11 @@ Configuration structure:
 }
 ```
 
-### 5. Service Layer
+## Service Layer
 
 Clean separation of concerns:
 
-#### TrendingService
+### TrendingService
 Fetch trending repositories:
 ```python
 from core.services.trending_service import TrendingService
@@ -147,7 +147,7 @@ if response.success:
     print(f"Found {response.data['count']} repositories")
 ```
 
-#### CloneService
+### CloneService
 Idempotent clone operations:
 ```python
 from core.services.clone_service import CloneService
@@ -166,7 +166,7 @@ if response.success:
     path = response.data['repo_path']
 ```
 
-#### BuildService
+### BuildService
 Detect and build projects:
 ```python
 from core.services.build_service import BuildService
@@ -186,7 +186,7 @@ if response.success:
         print("Build successful!")
 ```
 
-#### ProcessorService
+### ProcessorService
 Main orchestrator:
 ```python
 from core.services.processor_service import ProcessorService
@@ -238,7 +238,7 @@ python agent.py --legacy --repos-file trending_repos.json
 
 ## Cross-Platform Support
 
-The refactoring includes full cross-platform support:
+The architecture includes full cross-platform support:
 
 ### Workspace Paths
 - **Windows**: `%LOCALAPPDATA%\github-trending-workspace`
@@ -248,101 +248,7 @@ The refactoring includes full cross-platform support:
 - **Windows**: `venv\Scripts\pip.exe`
 - **Unix/Linux/Mac**: `venv/bin/pip`
 
-## Code Examples
-
-### Using AgentResponse
-
-```python
-from core.models.response import AgentResponse, ErrorCode
-
-# Success
-response = AgentResponse.ok(
-    data={'repos': [...]},
-    duration_ms=1500
-)
-
-# Error
-response = AgentResponse.error(
-    code=ErrorCode.TIMEOUT,
-    message='Operation timed out after 300 seconds',
-    duration_ms=300000
-)
-
-# Convert to dict for JSON serialization
-json_data = response.to_dict()
-```
-
-### State Tracking
-
-```python
-from core.models.state import RepoStateTracker, RepoState
-
-tracker = RepoStateTracker()
-
-# Track transitions
-tracker.transition('owner/repo', RepoState.PENDING)
-tracker.transition('owner/repo', RepoState.CLONING)
-tracker.transition('owner/repo', RepoState.BUILD_SUCCESS)
-
-# Get current state
-state = tracker.get_state('owner/repo')
-
-# Get history
-history = tracker.get_history('owner/repo')
-for transition in history:
-    print(f"{transition.from_state} -> {transition.to_state}")
-```
-
-### Complete Workflow
-
-```python
-from pathlib import Path
-from core.models.config import AppConfig
-from core.services.processor_service import ProcessorService
-
-# Load config
-config = AppConfig.load_from_file(Path('config.json'))
-
-# Get workspace
-workspace = config.agent_settings.get_workspace_path()
-
-# Process repos
-processor = ProcessorService(
-    workspace=workspace,
-    timeout=config.agent_settings.timeout_seconds
-)
-
-response = processor.process_trending(
-    language=config.trending_settings.language,
-    since=config.trending_settings.since,
-    limit=config.agent_settings.max_repos_per_run,
-    keywords=config.trending_settings.keywords
-)
-
-# Handle response
-if response.success:
-    print(f"Duration: {response.metadata.duration_ms}ms")
-    print(f"Processed: {response.data['summary']['processed']}")
-else:
-    print(f"Error: {response.error_code.value}")
-    print(f"Message: {response.error_message}")
-```
-
-## Testing
-
-Run tests:
-```bash
-# All tests
-python -m unittest discover tests
-
-# Specific test file
-python -m unittest tests.test_core_models
-
-# Verbose output
-python -m unittest tests.test_core_models -v
-```
-
-## Architecture
+## Directory Structure
 
 ```
 core/
@@ -359,36 +265,6 @@ core/
     ├── clone_service.py      # Clone operations
     ├── build_service.py      # Build/detect projects
     └── processor_service.py  # Main orchestrator
-```
-
-## Migration Guide
-
-### For Existing Code
-
-The refactoring maintains backward compatibility. Existing code continues to work:
-
-```python
-# Old way (still works)
-agent = GitHubTrendingAgent()
-agent.run('trending_repos.json')
-
-# New way
-agent = GitHubTrendingAgent()
-response = agent.process_trending_with_services(
-    limit=5,
-    output_format='json'
-)
-```
-
-### For New Code
-
-Use the service layer directly:
-
-```python
-from core.services.processor_service import ProcessorService
-
-processor = ProcessorService(workspace, timeout=600)
-response = processor.process_trending(language='python', limit=10)
 ```
 
 ## Benefits
