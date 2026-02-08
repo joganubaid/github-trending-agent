@@ -14,13 +14,15 @@ import asyncio
 from pathlib import Path
 from datetime import datetime
 
-# Import services
-from services.trending import TrendingService
-from services.analyzer import AnalyzerService
-from services.interests import InterestService
-from services.cloner import CloneService
-from services.runner import RunnerService
-from services.cleanup import CleanupService
+# Import services from core (single source of truth)
+from core.services import (
+    TrendingService,
+    AnalyzerService,
+    InterestService,
+    CloneService,
+    RunnerService,
+    CleanupService,
+)
 
 # Import middleware
 from middleware.logging import setup_logging, LoggingMiddleware

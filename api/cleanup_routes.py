@@ -6,7 +6,7 @@ Add these to your main.py to enable delete/cleanup functionality
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
-from services.cleanup import CleanupService
+from core.services import CleanupService
 
 router = APIRouter(prefix="/api/cleanup", tags=["cleanup"])
 cleanup_service = CleanupService()

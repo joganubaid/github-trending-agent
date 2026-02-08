@@ -20,7 +20,7 @@ from utils.platform import get_pip_path, get_default_workspace
 # Import new service layer
 from core.models.config import AppConfig
 from core.services.processor_service import ProcessorService
-from core.services.trending_service import TrendingService
+from core.services.trending import TrendingService
 from core.services.storage_service import StorageService
 from core.models.response import AgentResponse
 from core.cli.rich_cli import RichCLI

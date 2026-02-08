@@ -176,7 +176,7 @@ class TestCLIWorkflows:
         # This would test the full workflow with mocked external calls
         # For now, we test the workflow logic
         
-        from core.services.trending_service import TrendingService
+        from core.services.trending import TrendingService
         from core.services.storage_service import StorageService
         
         db_path = temp_dir / "workflow_test.db"
@@ -264,7 +264,7 @@ class TestCLIWorkflows:
     
     def test_workflow_with_language_filter(self, temp_dir):
         """Test workflow with language filter"""
-        from core.services.trending_service import TrendingService
+        from core.services.trending import TrendingService
         
         with patch.object(TrendingService, 'fetch') as mock_fetch:
             from core.models.response import AgentResponse
@@ -292,7 +292,7 @@ class TestCLIWorkflows:
     
     def test_workflow_error_recovery(self, temp_dir):
         """Test that workflow recovers from errors gracefully"""
-        from core.services.trending_service import TrendingService
+        from core.services.trending import TrendingService
         
         with patch.object(TrendingService, 'fetch') as mock_fetch:
             from core.models.response import AgentResponse, ErrorCode

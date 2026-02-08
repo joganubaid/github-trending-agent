@@ -10,8 +10,8 @@ from typing import Optional, List, Dict, Any
 from core.models.response import AgentResponse, ErrorCode
 from core.models.state import RepoState, RepoStateTracker
 from core.models.repo import ProcessedRepository
-from core.services.trending_service import TrendingService
-from core.services.clone_service import CloneService
+from core.services.trending import TrendingService
+from core.services.cloner import CloneService
 from core.services.build_service import BuildService
 
 logger = logging.getLogger(__name__)
