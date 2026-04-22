@@ -13,7 +13,7 @@ httpx>=0.26.0
 prometheus-client>=0.19.0
 
 # Scheduling (optional, for cron jobs)
-apscheduler>=3.10.0
+apscheduler>=3.11.2
 
 # Redis client (optional, for caching)
 redis>=5.0.0
