@@ -3,7 +3,7 @@ beautifulsoup4
 lxml
 pydantic>=2.0.0
 rich>=13.0.0
-pytest>=7.0.0
+pytest>=9.0.3
 pytest-cov>=4.0.0
 pytest-mock>=3.10.0
 pytest-asyncio>=0.21.0
